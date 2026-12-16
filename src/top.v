@@ -873,7 +873,7 @@ module top
         keyclick_level ? 16'sh1000 : 16'sd0;
     // Scale the 11-bit SCC and JT89 outputs into the same useful range.
     // This exact sample feeds both the physical audio DAC and HDMI.
-    assign scc_audio_sample = {{2{scc_sound[10]}}, scc_sound, 3'b000};
+    assign scc_audio_sample = {scc_sound, 5'b00000};   // x4 (+12 dB) vs. previous <<3
     // JT89 is intentionally attenuated by one bit relative to the other
     // sources before entering the shared mix.
     assign jt89_audio_sample = {{2{jt89_sound[10]}}, jt89_sound, 3'b00};
